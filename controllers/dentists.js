@@ -182,8 +182,8 @@ exports.getAvailableSlots= async(req,res,next)=>{
         // Get booked times
         const bookedTimes = appointments.map(appt => {
             const time = new Date(appt.apptDate);
-            const hours = time.getHours();
-            const minutes = time.getMinutes();
+            const hours = time.getUTCHours();
+            const minutes = time.getUTCMinutes();
             return `${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}`;
         });
 

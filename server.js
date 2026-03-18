@@ -6,6 +6,7 @@ const express = require('express');
 const dotenv = require('dotenv');
 const connectDB = require('./config/db');
 const cookieParser = require('cookie-parser');
+const cors = require("cors")
 
 //Load env vars
 dotenv.config({path:'./config/config.env'})
@@ -21,6 +22,7 @@ app.use(cookieParser());
 app.use(express.json());
 //set ให้ใช้qury ได้
 app.set('query parser','extended');
+app.use(cors())
 
 //Mount routers สร้างrouter เเยกเเต่ละตัว
 const dentists = require (`./routes/dentists`);
